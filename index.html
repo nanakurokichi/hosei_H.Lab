@@ -79,7 +79,67 @@
 /* Keep bottom actions readable when scrolled to the end. No nav during questionnaire or story reading. */
 body.nav-visible .page,body.nav-visible .result,body.nav-visible .match-home{padding-bottom:105px}body.nav-visible .match-list{padding-bottom:90px}
 @media(max-width:360px){.app-home{padding-inline:15px}.home-intro p{font-size:12px}.home-match{padding-inline:20px}.home-mentor-stack .mentor-card:nth-child(1){left:31%;}.home-mentor-stack .mentor-card:nth-child(3){left:22%;}}
-</style></head><body><main id="app-home" class="app-home" data-node-id="82:5" aria-label="H.Lab ホーム">
+
+/* 0-1 through 0-2-1: study onboarding; no external collection. */
+.start-screen{position:relative;isolation:isolate;overflow:hidden;max-width:393px;width:100%;height:max(540px,100vh);height:max(540px,100dvh);margin:auto;background:#f5f4f2;color:#4b3710;}
+.start-art{position:absolute;z-index:-2;left:-2.29%;top:-1.056%;width:106.36%;height:111.502%;object-fit:cover;pointer-events:none;}
+.start-screen::after{content:"";position:absolute;z-index:-1;width:111.2%;aspect-ratio:1;left:50.76%;top:52.88%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,249,248,1) 0%,rgba(255,249,248,.99) 28%,rgba(255,249,248,.87) 46%,rgba(255,249,248,.37) 63%,rgba(255,249,248,0) 73%);pointer-events:none;}
+.start-welcome,.start-description{position:absolute;left:51.02%;transform:translateX(-50%);text-align:center;font-weight:500;white-space:nowrap;}
+.start-welcome{top:50.82%;font-size:20px;line-height:24px;}.start-welcome span{letter-spacing:3.84px;}
+.start-description{top:46.01%;font-size:13px;line-height:25px;}
+.start-next{position:absolute;left:51.02%;top:55.99%;transform:translateX(-50%);display:grid;place-items:center;width:57px;height:24px;border:.5px solid #4b3710;border-radius:12px;background:transparent;color:#4b3710;font-size:12px;font-weight:500;line-height:18px;padding:0;}
+.start-screen[data-stage="intro"] .start-next{top:57.04%;left:51.53%;}
+.start-next:active{background:#4b371010;}
+.setup-screen{position:relative;max-width:393px;min-height:max(852px,100vh);min-height:max(852px,100dvh);margin:auto;background:#f5f4f2;color:#000;padding:38px 12.21% 56px;}
+@media(min-width:393px){.setup-screen{padding-inline:48px;}}
+.setup-head{position:relative;display:flex;justify-content:center;align-items:center;height:17px;font-size:13px;font-weight:400;line-height:17px;}
+.setup-back{position:absolute;left:-24px;top:-14px;width:34px;height:44px;background:transparent;border:0;color:#000;display:grid;place-items:center;padding:0;}
+.setup-back::before{content:"";display:block;width:6px;height:6px;border-left:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);}
+.setup-count{position:absolute;right:-16px;letter-spacing:2.86px;}
+.setup-intro{margin-top:49px;}.setup-intro h1{font-size:20px;font-weight:500;line-height:24px;white-space:nowrap;}.setup-intro p{font-size:13px;font-weight:400;line-height:18px;margin-top:6px;}
+.setup-form{margin-top:43px;font-size:13px;line-height:18px;}.setup-field{margin:0;padding:0;border:0;min-width:0;}.setup-field legend,.setup-label{font-weight:700;font-size:13px;line-height:18px;display:block;padding:0;}
+.setup-input{display:block;margin:10px 7px 0;width:calc(100% - 14px);height:32px;border:.5px solid #707075;border-radius:5px;background:#fff;padding:0 12px;font:500 13px/18px "Zen Kaku Gothic Antique","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;color:#000;}
+.setup-input::placeholder{font-size:10px;font-weight:400;color:#707075;opacity:1;}
+.setup-grade{margin-top:24px;}.setup-session{margin-top:25px;}
+.setup-options{display:grid;gap:0;margin-top:8px;padding-left:17px;}
+.setup-option{display:flex;align-items:center;gap:9px;height:30px;font-size:13px;font-weight:400;cursor:pointer;}
+.setup-option input{appearance:none;-webkit-appearance:none;flex:0 0 15px;width:15px;height:15px;margin:0;border:1px solid #2a2a2a;border-radius:50%;background:transparent;cursor:pointer;}
+.setup-option input:checked{border:3px solid #2a2a2a;}
+.setup-option input:focus-visible,.setup-input:focus-visible{outline:2px solid #707075;outline-offset:3px;}
+.setup-submit{display:block;margin:45px auto 0;width:min(259px,100%);height:34px;border:0;border-radius:17px;background:#2a2a2a;color:#f5f4f2;font-size:13px;font-weight:700;line-height:18px;}
+@media(max-width:355px){.setup-intro h1{font-size:18px;}.setup-screen{padding-inline:30px;}.setup-input::placeholder{font-size:9px;}}
+/* Added 0-3 / 0-3-1: H.FIND introduction. */
+.diagnosis-intro-screen{position:relative;isolation:isolate;overflow:hidden;max-width:393px;width:100%;height:max(540px,100vh);height:max(540px,100dvh);margin:auto;background:#f5f4f2;color:#4b3710;text-align:center;display:grid;place-items:center;padding:24px;}
+.diagnosis-intro-screen::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at center,#fff9f8 0%,#fff9f8 22%,transparent 68%);pointer-events:none;}
+.diagnosis-intro-content{width:100%;max-width:290px;}
+.diagnosis-intro-content h1{font-size:24px;line-height:36px;font-weight:700;}
+.diagnosis-intro-content p{font-size:13px;line-height:24px;font-weight:500;margin-top:18px;}
+.diagnosis-intro-next{display:block;margin:24px auto 0;width:118px;height:28px;border:.5px solid #4b3710;border-radius:14px;background:transparent;color:#4b3710;font-size:12px;font-weight:500;}
+.diagnosis-intro-next:active{background:#4b371010;}
+</style></head><body><main id="start-screen" class="start-screen" data-node-id="1:2" data-stage="welcome" aria-label="H.Lab スタート">
+<img class="start-art" onerror="this.hidden=true" src="./%E4%BB%98%E5%B1%9E%E6%A0%A1%E7%94%9F%E5%90%91%E3%81%91%E3%82%A2%E3%83%97%E3%83%AA2_%E3%82%A2%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%89%201-01.png" alt="" draggable="false">
+<p class="start-welcome" id="start-welcome">ようこそ、H.La<span>b</span>へ</p>
+<p class="start-description" id="start-description" hidden>ここは、あなたの「好き」や「気になる」<br>から法政大学を研究する<br>進路・興味探求ラボです。</p>
+<button type="button" class="start-next" id="start-next" hidden>次へ</button>
+</main>
+<main id="setup-screen" class="setup-screen" hidden data-node-id="1:4" aria-label="検証用新規登録">
+<header class="setup-head mono"><button type="button" class="setup-back" id="setup-back" aria-label="戻る"></button><span>PROFILE SETUP</span><span class="setup-count">1/1</span></header>
+<section class="setup-intro"><h1>あなたについて教えて下さい。</h1><p>まずは基本情報を登録しましょう！</p></section>
+<form id="setup-form" class="setup-form" autocomplete="off">
+<label class="setup-label" for="setup-name">・ユーザー名</label><input type="text" id="setup-name" name="participant" class="setup-input" placeholder="同意書に書かれている番号を入力してください。例：P01" autocomplete="off" spellcheck="false">
+<fieldset class="setup-field setup-grade"><legend>・学年</legend><div class="setup-options">
+<label class="setup-option"><input type="radio" name="grade" value="高校１年生">高校１年生</label>
+<label class="setup-option"><input type="radio" name="grade" value="高校２年生">高校２年生</label>
+<label class="setup-option"><input type="radio" name="grade" value="高校３年生">高校３年生</label>
+</div></fieldset>
+<fieldset class="setup-field setup-session"><legend>・参加した時間帯</legend><div class="setup-options">
+<label class="setup-option"><input type="radio" name="session" value="16日前半">16日前半</label>
+<label class="setup-option"><input type="radio" name="session" value="16日後半">16日後半</label>
+<label class="setup-option"><input type="radio" name="session" value="18日">18日</label>
+</div></fieldset>
+<button class="setup-submit" type="submit">登録して次へ</button>
+</form></main><main id="diagnosis-splash" class="diagnosis-intro-screen" hidden data-screen="0-3" aria-label="H.FIND スタート"><div class="diagnosis-intro-content"><h1 class="mono">H.FIND</h1><p class="mono">YOUR INTERESTS, YOUR COLORS.</p></div></main>
+<main id="diagnosis-intro" class="diagnosis-intro-screen" hidden data-screen="0-3-1" aria-label="H.FIND 診断案内"><div class="diagnosis-intro-content"><h1 class="mono">H.FIND</h1><p>あなたの「好き」や「気になる」を<br>見つけてみましょう。<br>興味のある項目を選んでください。</p><button type="button" class="diagnosis-intro-next" id="diagnosis-intro-next">次へ</button></div></main><main hidden id="app-home" class="app-home" data-node-id="82:5" aria-label="H.Lab ホーム">
 <header class="home-intro"><h1>ようこそ、H.La<span>b</span>へ</h1><p>ここは、あなたの「好き」や「気になる」<br>から法政大学を研究する<br>進路・興味探求ラボです。</p></header>
 <section class="core home-core" aria-label="YOUR CORE"><h2 class="mono">YOUR<br>CORE.</h2><div class="diagram" aria-hidden="true"><div class="circle"></div><div class="axis-x"></div><div class="axis-y"></div><div class="planet"><canvas id="home-planet" role="img" aria-label="あなたの興味の惑星"></canvas></div></div><time id="home-date" class="mono" datetime="2026-12-03">2026.12.03</time><button type="button" id="home-core-more" class="home-more" aria-label="YOUR CORE. 診断結果をもっとみる">もっとみる→</button></section>
 <section class="home-match"><h2 class="mono">H.MATCH</h2><p>あなたに似ている卒業生</p><div id="home-mentor-stack" class="home-mentor-stack" aria-label="あなたに似ている卒業生3人"></div><button type="button" id="home-match-more" class="home-more" aria-label="似ている先輩をもっとみる">もっとみる→</button></section>
@@ -3351,6 +3411,47 @@ bottomNav.addEventListener('click',e=>{const button=e.target.closest('[data-tab]
 document.getElementById('home-core-more').addEventListener('click',showResults);
 document.getElementById('home-match-more').addEventListener('click',()=>showMatchHome(latestResult||sampleResult));
 const navObserver=new MutationObserver(syncBottomNav);document.querySelectorAll('body > main').forEach(main=>navObserver.observe(main,{attributes:true,attributeFilter:['hidden']}));
-renderAppHome();syncBottomNav();
+syncBottomNav();
 
+</script><script>
+/* Onboarding: one second splash, two next buttons, one optional form. */
+const startScreen=document.getElementById('start-screen');
+const startNext=document.getElementById('start-next');
+const startWelcome=document.getElementById('start-welcome');
+const startDescription=document.getElementById('start-description');
+const setupScreen=document.getElementById('setup-screen');
+const setupForm=document.getElementById('setup-form');
+let onboardingStep=0;
+// Kept only in this browser page's memory; not persisted or transmitted.
+let participantProfile={participant:'',grade:'',session:''};
+function showOnboarding(step){
+ onboardingStep=step;
+ if(step===3){activateMain('setup-screen');}
+ else{
+  activateMain('start-screen');
+  startScreen.dataset.stage=step===2?'intro':'welcome';
+  startScreen.dataset.nodeId=['1:2','58:14','58:4'][step];
+  startWelcome.hidden=step===2;startDescription.hidden=step!==2;startNext.hidden=step===0;
+ }
+ window.scrollTo({top:0,behavior:'instant'});syncBottomNav();
+}
+startNext.addEventListener('click',()=>{if(onboardingStep===1||onboardingStep===2)showOnboarding(onboardingStep+1);});
+document.getElementById('setup-back').addEventListener('click',()=>showOnboarding(2));
+function updateSetupState(){
+ const data=new FormData(setupForm);
+ setupScreen.dataset.nodeId=[...data.values()].some(v=>String(v).trim())?'122:20':'1:4';
+}
+setupForm.addEventListener('input',updateSetupState);
+setupForm.addEventListener('change',updateSetupState);
+setupForm.addEventListener('submit',event=>{
+ event.preventDefault();const data=new FormData(setupForm);
+ participantProfile={participant:String(data.get('participant')||'').trim(),grade:String(data.get('grade')||''),session:String(data.get('session')||'')};
+ showDiagnosisIntro();
+});
+function showDiagnosisIntro(){
+ activateMain('diagnosis-splash');window.scrollTo({top:0,behavior:'instant'});syncBottomNav();
+ setTimeout(()=>{if(!document.getElementById('diagnosis-splash').hidden){activateMain('diagnosis-intro');window.scrollTo({top:0,behavior:'instant'});syncBottomNav();}},1000);
+}
+document.getElementById('diagnosis-intro-next').addEventListener('click',()=>{startDiagnosis();window.scrollTo({top:0,behavior:'instant'});syncBottomNav();});
+showOnboarding(0);setTimeout(()=>{if(onboardingStep===0)showOnboarding(1);},1000);
 </script></body></html>
