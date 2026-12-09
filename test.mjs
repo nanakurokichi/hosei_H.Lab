@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {calculateDiagnosis,cosineSimilarity,questions,groups,departments} from './diagnosis.mjs';
+assert.equal(groups.length,15);assert.equal(questions.length,60);
+assert.equal(departments.length,38);
+const a=calculateDiagnosis(['G1-Q1','G1-Q1','G10-Q4']);assert.equal(a.groupScores[0],1);assert.equal(a.groupScores[9],1);assert.equal(a.groupScores.reduce((x,y)=>x+y),2);
+assert.deepEqual(calculateDiagnosis(questions.map(q=>q.id)).groupScores,Array(15).fill(4));
+assert.throws(()=>calculateDiagnosis([]));assert.throws(()=>calculateDiagnosis(['bad']));
+assert.equal(cosineSimilarity([1,...Array(14).fill(0)],[2,...Array(14).fill(0)]),1);
+assert.equal(cosineSimilarity([1,...Array(14).fill(0)],[0,2,...Array(13).fill(0)]),0);
+const law=calculateDiagnosis(['G1-Q1']).rankedDepartments.find(d=>d.department==='法律学科');assert.deepEqual(law.weights,[2,0.5,...Array(13).fill(0)]);assert.equal(law.matchPercent,97);
+assert.ok(a.rankedDepartments.every((d,i,r)=>!i||r[i-1].similarity>=d.similarity));
+console.log('All tests passed',departments.length,'departments');
