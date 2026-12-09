@@ -108,14 +108,27 @@ body.nav-visible .page,body.nav-visible .result,body.nav-visible .match-home{pad
 .setup-option input:focus-visible,.setup-input:focus-visible{outline:2px solid #707075;outline-offset:3px;}
 .setup-submit{display:block;margin:45px auto 0;width:min(259px,100%);height:34px;border:0;border-radius:17px;background:#2a2a2a;color:#f5f4f2;font-size:13px;font-weight:700;line-height:18px;}
 @media(max-width:355px){.setup-intro h1{font-size:18px;}.setup-screen{padding-inline:30px;}.setup-input::placeholder{font-size:9px;}}
-/* Added 0-3 / 0-3-1: H.FIND introduction. */
-.diagnosis-intro-screen{position:relative;isolation:isolate;overflow:hidden;max-width:393px;width:100%;height:max(540px,100vh);height:max(540px,100dvh);margin:auto;background:#f5f4f2;color:#4b3710;text-align:center;display:grid;place-items:center;padding:24px;}
-.diagnosis-intro-screen::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at center,#fff9f8 0%,#fff9f8 22%,transparent 68%);pointer-events:none;}
-.diagnosis-intro-content{width:100%;max-width:290px;}
-.diagnosis-intro-content h1{font-size:24px;line-height:36px;font-weight:700;}
-.diagnosis-intro-content p{font-size:13px;line-height:24px;font-weight:500;margin-top:18px;}
-.diagnosis-intro-next{display:block;margin:24px auto 0;width:118px;height:28px;border:.5px solid #4b3710;border-radius:14px;background:transparent;color:#4b3710;font-size:12px;font-weight:500;}
-.diagnosis-intro-next:active{background:#4b371010;}
+/* 0-3 / 0-3-1: Figma 122:46 / 122:54; share the original start artwork and glow. */
+.diagnosis-intro-screen .diagnosis-intro-copy{position:absolute;left:51.02%;top:45.54%;transform:translateX(-50%);width:60.814%;max-width:239px;text-align:center;color:#4b3710;font-size:13px;font-weight:500;line-height:25px;overflow-wrap:break-word;}
+.diagnosis-intro-next{position:absolute;left:28.9822%;top:58.6854%;width:42.7863%;max-width:168.15px;height:28px;border:0;border-radius:14px;background:#4b3710;color:#fff;font-size:12px;font-weight:700;line-height:18px;display:grid;place-items:center;padding:0 3px 0 0;}
+.diagnosis-intro-next:active{background:#38290c;}
+/* Onboarding fades: text/CTA only, never the background or the shared copy. */
+@keyframes onboarding-text-in{from{opacity:0}to{opacity:1}}
+@keyframes onboarding-next-in{from{opacity:0}to{opacity:1}}
+.start-screen[data-node-id="1:2"] .start-welcome,
+.start-screen[data-node-id="58:14"] .start-next,
+.start-screen[data-node-id="58:4"] .start-description,
+#diagnosis-splash .diagnosis-intro-copy,
+#diagnosis-intro .diagnosis-intro-next{animation:onboarding-text-in .7s ease-out both;}
+/* A different animation name restarts the shared Next button on 0-1-2. */
+.start-screen[data-node-id="58:4"] .start-next{animation:onboarding-next-in .7s ease-out both;}
+@media(prefers-reduced-motion:reduce){
+.start-screen[data-node-id="1:2"] .start-welcome,
+.start-screen[data-node-id="58:14"] .start-next,
+.start-screen[data-node-id="58:4"] .start-description,
+.start-screen[data-node-id="58:4"] .start-next,
+#diagnosis-splash .diagnosis-intro-copy,
+#diagnosis-intro .diagnosis-intro-next{animation:none;}}
 </style></head><body><main id="start-screen" class="start-screen" data-node-id="1:2" data-stage="welcome" aria-label="H.Lab スタート">
 <img class="start-art" onerror="this.hidden=true" src="./%E4%BB%98%E5%B1%9E%E6%A0%A1%E7%94%9F%E5%90%91%E3%81%91%E3%82%A2%E3%83%97%E3%83%AA2_%E3%82%A2%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%89%201-01.png" alt="" draggable="false">
 <p class="start-welcome" id="start-welcome">ようこそ、H.La<span>b</span>へ</p>
@@ -138,8 +151,15 @@ body.nav-visible .page,body.nav-visible .result,body.nav-visible .match-home{pad
 <label class="setup-option"><input type="radio" name="session" value="18日">18日</label>
 </div></fieldset>
 <button class="setup-submit" type="submit">登録して次へ</button>
-</form></main><main id="diagnosis-splash" class="diagnosis-intro-screen" hidden data-screen="0-3" aria-label="H.FIND スタート"><div class="diagnosis-intro-content"><h1 class="mono">H.FIND</h1><p class="mono">YOUR INTERESTS, YOUR COLORS.</p></div></main>
-<main id="diagnosis-intro" class="diagnosis-intro-screen" hidden data-screen="0-3-1" aria-label="H.FIND 診断案内"><div class="diagnosis-intro-content"><h1 class="mono">H.FIND</h1><p>あなたの「好き」や「気になる」を<br>見つけてみましょう。<br>興味のある項目を選んでください。</p><button type="button" class="diagnosis-intro-next" id="diagnosis-intro-next">次へ</button></div></main><main hidden id="app-home" class="app-home" data-node-id="82:5" aria-label="H.Lab ホーム">
+</form></main><main id="diagnosis-splash" class="start-screen diagnosis-intro-screen" hidden data-screen="0-3" data-node-id="122:46" aria-label="H.FIND スタート">
+<img class="start-art" onerror="this.hidden=true" src="./%E4%BB%98%E5%B1%9E%E6%A0%A1%E7%94%9F%E5%90%91%E3%81%91%E3%82%A2%E3%83%97%E3%83%AA2_%E3%82%A2%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%89%201-01.png" alt="" draggable="false">
+<p class="diagnosis-intro-copy">15学部・38学科の中からベストな進路を見つけるために、 まずは「あなた自身」の興味データを測定します。</p>
+</main>
+<main id="diagnosis-intro" class="start-screen diagnosis-intro-screen" hidden data-screen="0-3-1" data-node-id="122:54" aria-label="H.FIND 診断案内">
+<img class="start-art" onerror="this.hidden=true" src="./%E4%BB%98%E5%B1%9E%E6%A0%A1%E7%94%9F%E5%90%91%E3%81%91%E3%82%A2%E3%83%97%E3%83%AA2_%E3%82%A2%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%89%201-01.png" alt="" draggable="false">
+<p class="diagnosis-intro-copy">15学部・38学科の中からベストな進路を見つけるために、 まずは「あなた自身」の興味データを測定します。</p>
+<button type="button" class="diagnosis-intro-next" id="diagnosis-intro-next">診断へ進む</button>
+</main><main hidden id="app-home" class="app-home" data-node-id="82:5" aria-label="H.Lab ホーム">
 <header class="home-intro"><h1>ようこそ、H.La<span>b</span>へ</h1><p>ここは、あなたの「好き」や「気になる」<br>から法政大学を研究する<br>進路・興味探求ラボです。</p></header>
 <section class="core home-core" aria-label="YOUR CORE"><h2 class="mono">YOUR<br>CORE.</h2><div class="diagram" aria-hidden="true"><div class="circle"></div><div class="axis-x"></div><div class="axis-y"></div><div class="planet"><canvas id="home-planet" role="img" aria-label="あなたの興味の惑星"></canvas></div></div><time id="home-date" class="mono" datetime="2026-12-03">2026.12.03</time><button type="button" id="home-core-more" class="home-more" aria-label="YOUR CORE. 診断結果をもっとみる">もっとみる→</button></section>
 <section class="home-match"><h2 class="mono">H.MATCH</h2><p>あなたに似ている卒業生</p><div id="home-mentor-stack" class="home-mentor-stack" aria-label="あなたに似ている卒業生3人"></div><button type="button" id="home-match-more" class="home-more" aria-label="似ている先輩をもっとみる">もっとみる→</button></section>
