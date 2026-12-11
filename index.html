@@ -3403,10 +3403,12 @@ function renderMentorOptions(mode){
       if(mode==='sort'){
         mentorSortMode=value;updateMentorSortLabel();renderMentorList();
         mentorOptionsRows.querySelectorAll('.mentor-options-row').forEach(b=>b.setAttribute('aria-pressed',String(b===row)));
+        document.dispatchEvent(new CustomEvent('hlab:search',{detail:{kind:'sort',category:'sort',value:String(value)}}));
         return;
       }
       const set=mentorFilterState[mode];if(set.has(value))set.delete(value);else set.add(value);
       row.setAttribute('aria-pressed',String(set.has(value)));renderMentorList();
+      document.dispatchEvent(new CustomEvent('hlab:search',{detail:{kind:'filter',category:mode,value:String(value),selected:set.has(value)}}));
     });
     mentorOptionsRows.append(row);
   });
@@ -3421,7 +3423,7 @@ function openMentorOptions(mode,trigger){
 function closeMentorOptions(){if(mentorOptions.open)mentorOptions.close();}
 mentorOptionsClose.addEventListener('click',closeMentorOptions);
 mentorOptionsBack.addEventListener('click',()=>renderMentorOptions('filter'));
-mentorOptionsReset.addEventListener('click',()=>{resetMentorFilters();renderMentorList();});
+mentorOptionsReset.addEventListener('click',()=>{resetMentorFilters();renderMentorList();document.dispatchEvent(new CustomEvent('hlab:search',{detail:{kind:'reset',category:'filter'}}));});
 mentorOptions.addEventListener('click',e=>{if(e.target===mentorOptions){const r=mentorOptions.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMentorOptions();}});
 mentorOptions.addEventListener('close',()=>{document.documentElement.classList.remove('mentor-options-open');sortToggle.setAttribute('aria-expanded','false');filterToggle.setAttribute('aria-expanded','false');mentorOptionsTrigger?.focus({preventScroll:true});});
 let listRankedMentors=[];
@@ -3584,4 +3586,4 @@ function showDiagnosisIntro(){
 }
 document.getElementById('diagnosis-intro-next').addEventListener('click',()=>{startDiagnosis();window.scrollTo({top:0,behavior:'instant'});syncBottomNav();});
 showOnboarding(0);setTimeout(()=>{if(onboardingStep===0)showOnboarding(1);},1000);
-</script><script src="./research-logging.js"></script></body></html>
+</script><script src="./research-logging.js?v=2.0"></script></body></html>
