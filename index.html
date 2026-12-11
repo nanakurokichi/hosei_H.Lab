@@ -3546,7 +3546,7 @@ const navObserver=new MutationObserver(syncBottomNav);document.querySelectorAll(
 syncBottomNav();
 
 </script><script>
-/* Onboarding: one second splash, two next buttons, one optional form. */
+/* Onboarding: skip the optional registration screen; participant ID comes from the research URL. */
 const startScreen=document.getElementById('start-screen');
 const startNext=document.getElementById('start-next');
 const startWelcome=document.getElementById('start-welcome');
@@ -3558,7 +3558,7 @@ let onboardingStep=0;
 let participantProfile={participant:'',grade:'',session:''};
 function showOnboarding(step){
  onboardingStep=step;
- if(step===3){activateMain('setup-screen');}
+ if(step===3){showDiagnosisIntro();return;}
  else{
   activateMain('start-screen');
   startScreen.dataset.stage=step===2?'intro':'welcome';
