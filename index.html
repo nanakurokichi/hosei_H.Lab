@@ -64,6 +64,13 @@
 .mentor-options .mentor-options-back{position:absolute;left:-18px;top:0;height:50px;width:32px;display:grid;place-items:center}
 .mentor-options-back::before{content:"";width:9px;height:9px;border-left:2px solid #969696;border-bottom:2px solid #969696;transform:rotate(45deg)}
 .mentor-options-rows{overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* v3: short dialogs must not depend on flex intrinsic sizing (iOS Safari). */
+.mentor-options:not(.mentor-options-tall){display:none;height:auto;overflow-y:auto}
+.mentor-options:not(.mentor-options-tall)[open]{display:block;height:auto;min-height:min(var(--mentor-short-height,235px),calc(100vh - 30px));min-height:min(var(--mentor-short-height,235px),calc(100dvh - 30px))}
+.mentor-options:not(.mentor-options-tall) .mentor-options-rows{display:block;flex:none;height:auto;min-height:var(--mentor-rows-height,147px);overflow:visible;-webkit-overflow-scrolling:auto}
+.mentor-options.mentor-options-tall .mentor-options-rows{display:block;flex:1 1 0;min-height:0;overflow-y:auto}
+.mentor-options.mentor-options-layout-recovery:not(.mentor-options-tall)[open]{height:min(var(--mentor-short-height,235px),calc(100vh - 30px));height:min(var(--mentor-short-height,235px),calc(100dvh - 30px));overflow-y:auto}
+
 .mentor-options .mentor-options-row{width:100%;min-height:49px;display:flex;align-items:center;gap:12px;padding:0 10px 0 17px;border-bottom:1px solid #d6d6d6;text-align:left;font-size:12px;line-height:18px;font-weight:700;letter-spacing:1.08px;position:relative;flex:none}
 .mentor-options .mentor-options-row:active{background:#f5f4f2}
 .mentor-options-row .mentor-options-label{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -3376,7 +3383,7 @@ function updateMentorSortLabel(){const label=mentorSortOptions.find(([value])=>v
 function resetMentorFilters(){Object.values(mentorFilterState).forEach(set=>set.clear());}
 const mentorOptionNodes={sort:'135:2',filter:'135:372',faculty:'135:494',campus:'135:785',interest:'135:920'};
 const mentorOptionTitles={sort:'並べ替え',filter:'絞り込み',faculty:'学部・学科',campus:'キャンパス',interest:'興味関心'};
-function renderMentorOptions(mode){
+function renderMentorOptions(mode,retried=false){
   mentorOptionsMode=mode;
   const tall=mode==='faculty'||mode==='campus'||mode==='interest';
   mentorOptions.classList.toggle('mentor-options-tall',tall);
@@ -3384,6 +3391,8 @@ function renderMentorOptions(mode){
   mentorOptionsTitle.textContent=mentorOptionTitles[mode];
   mentorOptionsBack.hidden=!tall;
   mentorOptionsReset.hidden=mode!=='filter';
+  mentorOptions.classList.remove('mentor-options-layout-recovery');
+  mentorOptionsRows.style.removeProperty('flex');mentorOptionsRows.style.removeProperty('height');
   mentorOptionsRows.replaceChildren();
   let rows;
   if(mode==='sort')rows=mentorSortOptions;
@@ -3413,6 +3422,21 @@ function renderMentorOptions(mode){
     mentorOptionsRows.append(row);
   });
   mentorOptionsRows.scrollTop=0;
+  mentorOptions.style.setProperty('--mentor-rows-height',`${rows.length*49}px`);
+  mentorOptions.style.setProperty('--mentor-short-height',`${50+rows.length*49+38}px`);
+  // Recheck after the dialog is laid out, including a delayed WebKit layout pass.
+  const verify=()=>{
+    if(!mentorOptions.open||mentorOptionsMode!==mode)return;
+    const count=mentorOptionsRows.childElementCount, h=mentorOptionsRows.getBoundingClientRect().height;
+    if(count!==rows.length||h<Math.min(49,rows.length*49)){
+      mentorOptions.classList.add('mentor-options-layout-recovery');
+      document.dispatchEvent(new CustomEvent('hlab:ui-error'));
+      if(count!==rows.length&&!retried){renderMentorOptions(mode,true);return;}
+      if(mentorOptions.classList.contains('mentor-options-tall')&&h<49){mentorOptionsRows.style.flex='none';mentorOptionsRows.style.height=`${Math.max(49,mentorOptions.clientHeight-50)}px`;}
+
+    }
+  };
+  requestAnimationFrame(()=>requestAnimationFrame(verify));setTimeout(verify,250);
 }
 function openMentorOptions(mode,trigger){
   mentorOptionsTrigger=trigger;renderMentorOptions(mode);
@@ -3586,4 +3610,7 @@ function showDiagnosisIntro(){
 }
 document.getElementById('diagnosis-intro-next').addEventListener('click',()=>{startDiagnosis();window.scrollTo({top:0,behavior:'instant'});syncBottomNav();});
 showOnboarding(0);setTimeout(()=>{if(onboardingStep===0)showOnboarding(1);},1000);
-</script><script src="./research-logging.js?v=2.0"></script></body></html>
+</script><script>
+/* If the research script itself cannot initialize, make that visible rather than silently running unrecorded. */
+(()=>{let a;try{const p=new URLSearchParams(location.hash.slice(1));a=p.has('pid')||p.has('token')?{pid:p.get('pid')}:JSON.parse(sessionStorage.getItem('hlab.research.auth.v1')||'null')}catch{}if(!a)return;const b=document.createElement('div');b.id='hlab-research-bootstrap';b.textContent='研究記録：接続確認中';b.style.cssText='position:fixed;top:4px;right:5px;z-index:9999;background:#fff;color:#a32626;border:1px solid #aaa;border-radius:12px;font:11px sans-serif;padding:5px 8px';document.body.append(b);setTimeout(()=>{if(b.isConnected)b.textContent='研究記録：初期化エラー'},8000)})();
+</script><script src="./research-logging.js?v=3.0" onerror="document.getElementById('hlab-research-bootstrap')?.replaceChildren('研究記録：読み込みエラー')"></script></body></html>
